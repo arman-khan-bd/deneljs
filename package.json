@@ -1,11 +1,39 @@
 {
   "name": "deno-elysiajs",
+  "version": "1.0.0",
+  "description": "Fast Bun + ElysiaJS + SQLite CMS with sandboxed LiquidJS themes, Tiptap rich-text editor, media library, and AI theme generation.",
+  "license": "MIT",
+  "keywords": [
+    "bun",
+    "elysia",
+    "cms",
+    "liquidjs",
+    "tiptap",
+    "sqlite",
+    "drizzle"
+  ],
   "module": "src/server.ts",
   "type": "module",
-  "private": true,
+  "bin": {
+    "deno-elysiajs": "src/cli.ts"
+  },
+  "exports": {
+    ".": "./src/server.ts"
+  },
+  "files": [
+    "src",
+    "drizzle",
+    "themes",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "bun": ">=1.2.0"
+  },
   "scripts": {
     "dev": "bun --watch src/server.ts",
     "start": "bun run src/server.ts",
+    "cli": "bun run src/cli.ts",
     "typecheck": "bun check",
     "db:generate": "drizzle-kit generate",
     "db:push": "drizzle-kit push",
@@ -14,9 +42,6 @@
   "devDependencies": {
     "@types/bun": "latest",
     "drizzle-kit": "^0.31.11"
-  },
-  "peerDependencies": {
-    "typescript": "^7"
   },
   "dependencies": {
     "@tiptap/core": "^3.35.1",
