@@ -1,8 +1,16 @@
 {
-  "name": "deno-elysiajs",
+  "name": "deneljs",
   "version": "1.0.0",
   "description": "Fast Bun + ElysiaJS + SQLite CMS with sandboxed LiquidJS themes, Tiptap rich-text editor, media library, and AI theme generation.",
   "license": "MIT",
+  "homepage": "https://github.com/arman-khan-bd/deneljs#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arman-khan-bd/deneljs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/arman-khan-bd/deneljs/issues"
+  },
   "keywords": [
     "bun",
     "elysia",
@@ -15,7 +23,7 @@
   "module": "src/server.ts",
   "type": "module",
   "bin": {
-    "deno-elysiajs": "src/cli.ts"
+    "deneljs": "src/cli.ts"
   },
   "exports": {
     ".": "./src/server.ts"

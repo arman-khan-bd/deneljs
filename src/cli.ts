@@ -20,10 +20,10 @@ function readPackageVersion(): string {
 }
 
 function printHelp(): void {
-  console.log(`deno-elysiajs v${readPackageVersion()}
+  console.log(`deneljs v${readPackageVersion()}
 
 Usage:
-  deno-elysiajs [options]
+  deneljs [options]
 
 Options:
   -p, --port <port>       Port to listen on (default: $PORT or 3000)
