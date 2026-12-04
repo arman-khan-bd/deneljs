@@ -1,6 +1,6 @@
 {
   "name": "deneljs",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Fast Bun + ElysiaJS + SQLite CMS with sandboxed LiquidJS themes, Tiptap rich-text editor, media library, and AI theme generation.",
   "license": "MIT",
   "homepage": "https://github.com/arman-khan-bd/deneljs#readme",
