@@ -1,0 +1,59 @@
+{
+  "name": "Default Theme",
+  "slug": "default",
+  "version": "1.1.0",
+  "author": "Antigravity CMS",
+  "description": "A refined editorial theme with customizable accent colors, surface styles, category navigation, search, and pagination.",
+  "settings": [
+    {
+      "key": "primary_color",
+      "label": "Primary Color",
+      "type": "color",
+      "default": "#2563eb"
+    },
+    {
+      "key": "hero_badge",
+      "label": "Hero Eyebrow Badge",
+      "type": "text",
+      "default": "Journal & Stories"
+    },
+    {
+      "key": "hero_title",
+      "label": "Hero Title",
+      "type": "text",
+      "default": "Welcome to My Agentic Site"
+    },
+    {
+      "key": "hero_subtitle",
+      "label": "Hero Subtitle",
+      "type": "text",
+      "default": "Built with Bun, ElysiaJS, Drizzle ORM, and sandboxed LiquidJS templates."
+    },
+    {
+      "key": "font_style",
+      "label": "Font Style",
+      "type": "select",
+      "default": "sans",
+      "options": ["sans", "serif", "mono"]
+    },
+    {
+      "key": "surface_style",
+      "label": "Surface Style",
+      "type": "select",
+      "default": "elevated",
+      "options": ["elevated", "minimal", "editorial"]
+    },
+    {
+      "key": "show_footer_credit",
+      "label": "Show Theme Credit in Footer",
+      "type": "select",
+      "default": "yes",
+      "options": ["yes", "no"]
+    }
+  ],
+  "layouts": {
+    "home": "home.liquid",
+    "post": "post.liquid",
+    "page": "page.liquid"
+  }
+}

@@ -1,0 +1,55 @@
+{% layout 'base' %}
+
+{% block content %}
+<article class="single-post">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    {% if page.category_name and page.category_slug %}
+      <span aria-hidden="true">/</span>
+      <a href="/category/{{ page.category_slug }}">{{ page.category_name }}</a>
+    {% endif %}
+    <span aria-hidden="true">/</span>
+    <span>{{ page.title }}</span>
+  </nav>
+
+  <header class="post-header">
+    {% if page.category_name and page.category_slug %}
+      <div class="post-header-badge">
+        <a class="category-pill" href="/category/{{ page.category_slug }}">{{ page.category_name }}</a>
+      </div>
+    {% endif %}
+
+    <h1>{{ page.title }}</h1>
+
+    {% if page.excerpt and page.excerpt != "" %}
+      <p class="post-lead">{{ page.excerpt }}</p>
+    {% endif %}
+
+    <div class="post-meta single-post-meta">
+      {% if page.author_name and page.author_name != "" %}
+        <span class="post-author-pill">By {{ page.author_name }}</span>
+      {% endif %}
+      {% if page.created_at %}
+        <time datetime="{{ page.created_at | date: '%Y-%m-%d' }}">
+          {{ page.created_at | date: "%B %d, %Y" }}
+        </time>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if page.featured_image and page.featured_image != "" %}
+    <figure class="post-featured">
+      <img src="{{ page.featured_image }}" alt="{{ page.title }}">
+    </figure>
+  {% endif %}
+
+  <div class="post-body">{{ page.content | raw }}</div>
+
+  <footer class="single-post-footer">
+    <a class="back-link" href="/">&larr; Back to all articles</a>
+    {% if page.category_name and page.category_slug %}
+      <a class="read-more" href="/category/{{ page.category_slug }}">More in {{ page.category_name }} &rarr;</a>
+    {% endif %}
+  </footer>
+</article>
+{% endblock %}

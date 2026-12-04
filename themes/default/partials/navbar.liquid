@@ -1,0 +1,49 @@
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="/">
+      {% if site.logo and site.logo != "" %}
+        <img class="brand-logo" src="{{ site.logo }}" alt="{{ site.title }}">
+      {% else %}
+        <span class="brand-mark" aria-hidden="true">{{ site.title | slice: 0, 1 | upcase }}</span>
+      {% endif %}
+      <span class="brand-text">
+        <span class="brand-title">{{ site.title }}</span>
+        {% if site.tagline and site.tagline != "" %}
+          <span class="brand-tagline">{{ site.tagline }}</span>
+        {% endif %}
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a class="nav-link {% unless page.current_category %}is-active{% endunless %}" href="/">Home</a>
+
+      {% if site.categories.size > 0 %}
+        {% for cat in site.categories limit: 3 %}
+          <a
+            class="nav-link {% if page.current_category and page.current_category.slug == cat.slug %}is-active{% endif %}"
+            href="/category/{{ cat.slug }}"
+          >
+            {{ cat.name }}
+          </a>
+        {% endfor %}
+      {% endif %}
+
+      <form class="nav-search" action="/" method="get" role="search">
+        <input
+          type="search"
+          name="q"
+          value="{{ page.search_query | default: '' }}"
+          placeholder="Search posts..."
+          aria-label="Search posts"
+        >
+      </form>
+
+      {% if site.user %}
+        <a class="nav-cta" href="/admin">Dashboard</a>
+      {% else %}
+        <a class="nav-link" href="/login">Login</a>
+        <a class="nav-cta" href="/register">Register</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>

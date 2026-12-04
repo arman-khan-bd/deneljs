@@ -1,0 +1,33 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <p class="footer-title">{{ site.title }}</p>
+      {% if site.tagline and site.tagline != "" %}
+        <p class="footer-tagline">{{ site.tagline }}</p>
+      {% elsif theme.description and theme.description != "" %}
+        <p class="footer-tagline">{{ theme.description }}</p>
+      {% endif %}
+    </div>
+
+    <div class="footer-links">
+      <a href="/">All Posts</a>
+      {% if site.categories.size > 0 %}
+        {% for cat in site.categories limit: 4 %}
+          <a href="/category/{{ cat.slug }}">{{ cat.name }}</a>
+        {% endfor %}
+      {% endif %}
+      {% if site.user %}
+        <a href="/admin">Admin Panel</a>
+      {% else %}
+        <a href="/login">Sign In</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {{ "now" | date: "%Y" }} {{ site.title }}. All rights reserved.</p>
+    {% if theme.settings.show_footer_credit == "yes" %}
+      <p>Theme: {{ theme.name }} v{{ theme.version }}</p>
+    {% endif %}
+  </div>
+</footer>

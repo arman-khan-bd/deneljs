@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if page.meta_title and page.meta_title != "" %}{{ page.meta_title }} — {{ site.title }}{% elsif page.title and page.title != "" %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  {% if page.meta_description and page.meta_description != "" %}
+    <meta name="description" content="{{ page.meta_description }}">
+  {% elsif site.seo_default_desc and site.seo_default_desc != "" %}
+    <meta name="description" content="{{ site.seo_default_desc }}">
+  {% endif %}
+  {% if site.favicon and site.favicon != "" %}
+    <link rel="icon" href="{{ site.favicon }}">
+  {% endif %}
+  <link rel="stylesheet" href="/themes/default/assets/style.css">
+  <style>
+    :root {
+      --primary-color: {{ theme.settings.primary_color }};
+    }
+  </style>
+</head>
+<body data-font="{{ theme.settings.font_style }}" data-surface="{{ theme.settings.surface_style }}">
+  {% render 'navbar', site: site, theme: theme, page: page %}
+
+  <main class="container site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% render 'footer', site: site, theme: theme %}
+</body>
+</html>

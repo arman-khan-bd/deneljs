@@ -1,0 +1,180 @@
+{% layout 'base' %}
+
+{% block content %}
+{% if page.current_category %}
+  <section class="hero hero-archive">
+    <span class="hero-badge">Category</span>
+    <h1>{{ page.current_category.name }}</h1>
+    {% if page.current_category.description and page.current_category.description != "" %}
+      <p class="hero-subtitle">{{ page.current_category.description }}</p>
+    {% else %}
+      <p class="hero-subtitle">Browse published articles filed under {{ page.current_category.name }}.</p>
+    {% endif %}
+    <div class="hero-actions">
+      <a class="hero-link" href="/">&larr; Back to all articles</a>
+    </div>
+  </section>
+{% elsif page.search_query and page.search_query != "" %}
+  <section class="hero hero-archive">
+    <span class="hero-badge">Search</span>
+    <h1>Results for &ldquo;{{ page.search_query }}&rdquo;</h1>
+    <p class="hero-subtitle">
+      {% if page.pagination %}
+        Found {{ page.pagination.total_posts }} matching {% if page.pagination.total_posts == 1 %}article{% else %}articles{% endif %}.
+      {% else %}
+        Showing matching published articles.
+      {% endif %}
+    </p>
+    <div class="hero-actions">
+      <a class="hero-link" href="/">Clear search</a>
+    </div>
+  </section>
+{% else %}
+  <section class="hero">
+    {% if theme.settings.hero_badge and theme.settings.hero_badge != "" %}
+      <span class="hero-badge">{{ theme.settings.hero_badge }}</span>
+    {% endif %}
+    <h1>{{ theme.settings.hero_title }}</h1>
+    <p class="hero-subtitle">{{ theme.settings.hero_subtitle }}</p>
+    <form class="hero-search" action="/" method="get" role="search">
+      <input
+        type="search"
+        name="q"
+        value="{{ page.search_query | default: '' }}"
+        placeholder="Search articles by title or topic..."
+        aria-label="Search articles"
+      >
+      <button type="submit">Search</button>
+    </form>
+  </section>
+{% endif %}
+
+{% if site.categories.size > 0 %}
+  <section class="filter-bar" aria-label="Browse by category">
+    <div class="category-pills">
+      <a class="filter-pill {% unless page.current_category %}is-active{% endunless %}" href="/">All Posts</a>
+      {% for cat in site.categories %}
+        <a
+          class="filter-pill {% if page.current_category and page.current_category.slug == cat.slug %}is-active{% endif %}"
+          href="/category/{{ cat.slug }}"
+        >
+          <span>{{ cat.name }}</span>
+          {% if cat.post_count != nil %}
+            <span class="pill-count">{{ cat.post_count }}</span>
+          {% endif %}
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+<section class="posts-section">
+  <div class="section-header">
+    <h2 class="section-heading">
+      {% if page.current_category %}
+        Articles in {{ page.current_category.name }}
+      {% elsif page.search_query and page.search_query != "" %}
+        Matching Articles
+      {% else %}
+        Latest Posts
+      {% endif %}
+    </h2>
+    {% if page.pagination and page.pagination.total_posts > 0 %}
+      <span class="section-meta">{{ page.pagination.total_posts }} {% if page.pagination.total_posts == 1 %}post{% else %}posts{% endif %}</span>
+    {% endif %}
+  </div>
+
+  {% if posts.size > 0 %}
+    <div class="posts-grid">
+      {% for post in posts %}
+        <article class="post-card">
+          {% if post.featured_image and post.featured_image != "" %}
+            <a class="post-card-cover" href="/post/{{ post.slug }}">
+              <img src="{{ post.featured_image }}" alt="{{ post.title }}" loading="lazy">
+            </a>
+          {% endif %}
+
+          <div class="post-card-body">
+            <div class="post-meta">
+              {% if post.category_name and post.category_slug %}
+                <a class="category-pill" href="/category/{{ post.category_slug }}">{{ post.category_name }}</a>
+              {% endif %}
+              <time datetime="{{ post.created_at | date: '%Y-%m-%d' }}">
+                {{ post.created_at | date: "%b %d, %Y" }}
+              </time>
+            </div>
+
+            <h3 class="post-title">
+              <a href="/post/{{ post.slug }}">{{ post.title }}</a>
+            </h3>
+
+            <p class="post-excerpt">
+              {% if post.excerpt and post.excerpt != "" %}
+                {{ post.excerpt | truncate: 160 }}
+              {% else %}
+                {{ post.content | replace: "</", " </" | replace: "<br", " <br" | strip_html | truncate: 160 }}
+              {% endif %}
+            </p>
+
+            <div class="post-card-footer">
+              {% if post.author_name and post.author_name != "" %}
+                <span class="post-author">By {{ post.author_name }}</span>
+              {% else %}
+                <span></span>
+              {% endif %}
+              <a class="read-more" href="/post/{{ post.slug }}">Read article &rarr;</a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    {% if page.pagination and page.pagination.total_pages > 1 %}
+      <nav class="pagination" aria-label="Pagination">
+        <div class="pagination-info">
+          Page {{ page.pagination.page }} of {{ page.pagination.total_pages }}
+        </div>
+        <div class="pagination-actions">
+          {% if page.pagination.has_prev %}
+            <a
+              class="page-btn"
+              href="?{% if page.search_query and page.search_query != "" %}q={{ page.search_query | url_encode }}&{% endif %}page={{ page.pagination.prev_page }}"
+            >
+              &larr; Previous
+            </a>
+          {% else %}
+            <span class="page-btn is-disabled">&larr; Previous</span>
+          {% endif %}
+
+          {% if page.pagination.has_next %}
+            <a
+              class="page-btn"
+              href="?{% if page.search_query and page.search_query != "" %}q={{ page.search_query | url_encode }}&{% endif %}page={{ page.pagination.next_page }}"
+            >
+              Next &rarr;
+            </a>
+          {% else %}
+            <span class="page-btn is-disabled">Next &rarr;</span>
+          {% endif %}
+        </div>
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="empty-card">
+      <p class="empty-title">No posts found</p>
+      <p class="empty-state">
+        {% if page.search_query and page.search_query != "" %}
+          No published posts matched &ldquo;{{ page.search_query }}&rdquo;. Try another keyword or view all articles.
+        {% elsif page.current_category %}
+          No published posts have been added to {{ page.current_category.name }} yet.
+        {% else %}
+          No published posts yet. Create your first post from the admin dashboard.
+        {% endif %}
+      </p>
+      {% if page.search_query and page.search_query != "" or page.current_category %}
+        <a class="page-btn" href="/">View all posts</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
